@@ -1,0 +1,18 @@
+name: probe
+on: [push, workflow_dispatch]
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-11-arm, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: default culture
+        run: python probe.py
+      - name: switch user culture to de-DE
+        shell: pwsh
+        run: Set-Culture de-DE; Get-Culture
+      - name: de-DE culture
+        run: python probe.py
